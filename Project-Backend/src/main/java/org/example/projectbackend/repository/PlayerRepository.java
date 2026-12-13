@@ -10,12 +10,18 @@ import java.util.List;
 public interface PlayerRepository extends JpaRepository<Player, Integer> {
 
     @Query("SELECT p FROM Player p WHERE p.currentHP < p.finalHP")
-    List<Player> findInjuredPlayers();
+    List<Player>
+    findInjuredPlayers();
 
     @Query("SELECT p FROM Player p WHERE p.currEnergy<p.maxEnergy")
     List<Player> findNoFullEnergyPlayers();
 
+    @Query("SELECT p FROM Player p WHERE p.explorationPoints<p.maxExplorationPoints")
+    List<Player> findNoFullExplorationPlayers();
+
     List<Player> findAllByQuestPointsLessThan(int i);
 
     List<Player> findAllByLvlBetweenAndIdNot(int lvlAfter, int lvlBefore, Long id);
+
+    List<Player> findAllByExplorationPointsLessThanAndMaxExplorationPoints(int explorationPointsIsLessThan, int maxExplorationPoints);
 }

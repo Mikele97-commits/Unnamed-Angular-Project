@@ -1,11 +1,11 @@
 package org.example.projectbackend.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Setter
@@ -33,6 +33,7 @@ public class Monster {
     private int hp;
     private int expReward;
     private int goldReward;
+
 
 
     public Monster(String name, String location, int level, int minDamage, int maxDamage, int armor, int strength, int endurance, int perception, int speed, int dexterity, int luck, int hp, int expReward, int goldReward) {

@@ -37,13 +37,6 @@ public class GameService {
         return new TopDivDto(damages[0],damages[1], armor, username, player.getLvl(), player.getCurrEnergy(), player.getMaxEnergy(), player.getCurrentHP(), player.getFinalHP(), player.getCurrentExp(), player.getNxtLvlExp(), player.getQuestPoints(), player.getGold(), regenTime);
     }
 
-    public int[] calculateMonsterDmg(String monsterName){
-        Monster monster = monsterRepository.getMonsterByName(monsterName);
-        int minDmg=monster.getMinDamage() + monster.getStrength()/5;
-        int maxDmg=monster.getMaxDamage() + monster.getStrength()/5;
-        return new int[]{minDmg,maxDmg};
-    }
-
     public int[] calculateTimeToRegen(){
         LocalDateTime now = LocalDateTime.now();
 

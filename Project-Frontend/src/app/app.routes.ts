@@ -11,6 +11,7 @@ import {SewersComponent} from './pages/game/expedition/sewers/sewers.component';
 import {ReportComponent} from './pages/game/expedition/report/report.component';
 import {ArenaComponent} from './pages/game/arena/arena.component';
 import {ForgeComponent} from './pages/game/forge/forge.component';
+import {ExplorationComponent} from './pages/game/exploration/exploration.component';
 
 export const routes: Routes = [
   {path: 'login', component: LoginComponent},
@@ -28,6 +29,7 @@ export const routes: Routes = [
       { path: 'report', component: ReportComponent},
       { path: 'arena', component: ArenaComponent},
       { path: 'forge', component: ForgeComponent},
+      { path: 'exploration', component: ExplorationComponent},
       {
         path: 'expedition',
         children: [

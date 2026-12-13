@@ -46,6 +46,9 @@ public class Player {
 
     private int gold=0;
 
+    private int maxExplorationPoints=20;
+    private int explorationPoints=20;
+
     @OneToOne
     @JoinColumn(name = "equipped_weapon_id")
     private Inventory equippedWeapon;
@@ -57,13 +60,26 @@ public class Player {
     @OneToOne(mappedBy = "player")
     User user;
 
+    @OneToOne(mappedBy = "player", cascade = CascadeType.ALL, orphanRemoval = true)
+    private  MaterialInventory materialInventory= new MaterialInventory();
+
+    public void setMaterialInventory(MaterialInventory inventory) {
+        this.materialInventory = inventory;
+        inventory.setPlayer(this);
+    }
+
     @OneToMany(mappedBy = "player", cascade = CascadeType.ALL, orphanRemoval = true)
     private  List<Inventory> inventory = new ArrayList<>();
+
+
 
     @OneToMany(mappedBy = "player", cascade = CascadeType.ALL)
     private List<FightResult> fightResults = new ArrayList<>();
 
 
+    public Player() {
+        this.materialInventory=new MaterialInventory();
+    }
 }
 
 

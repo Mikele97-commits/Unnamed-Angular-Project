@@ -1,0 +1,39 @@
+<div class="mainDiv">
+  <div class="exploration-tabs">
+    <div class="exploration-tab">
+      <div class="img-div"><img class = "exploration-image" ngSrc="assets/locations/ruins.png" fill="" alt="Ruins"></div>
+      <div class="util-div">
+        <div class="title-div">
+          Search through ruins
+        </div>
+        <div class="imm-exp-div" >
+              <button class="imm-exp-button" (click)="exploreRuins()">Quick Exploration</button>
+              <div class="imm-exp-loot">
+                @for (name of lootNames(); track $index){
+                  <div class="loot-img-div">
+                    <img class="loot-img" ngSrc="{{returnUrl(name)}}" fill="" alt="">
+                  </div>
+                }
+              </div>
+        </div>
+        <div class="thor-exp-div">
+          <button class="thor-exp-button">Thorough Exploration</button>
+          <div class="thor-exp-loot" >
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <div class="exploration-tab">
+
+    </div>
+    <div class="exploration-tab">
+
+    </div>
+
+  </div>
+</div>
+<router-outlet />

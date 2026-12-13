@@ -1,6 +1,7 @@
 package org.example.projectbackend.service;
 import org.example.projectbackend.dto.AnswerDto;
 import org.example.projectbackend.entity.Inventory;
+import org.example.projectbackend.entity.MaterialInventory;
 import org.example.projectbackend.entity.Player;
 import org.example.projectbackend.entity.User;
 import org.example.projectbackend.repository.UserRepository;
@@ -46,6 +47,7 @@ public class UserService {
         user.setPassword(password);
         user.setEmail(email);
         Player player = new Player();
+        player.setMaterialInventory(new MaterialInventory());
         user.setPlayer(player);
         return user;
     }

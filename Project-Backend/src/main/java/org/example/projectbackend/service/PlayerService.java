@@ -22,7 +22,7 @@ public class PlayerService {
 
         @Scheduled(cron = "0 0,15,30,45 * * * *")
         @Transactional
-        public void regenerate() {
+        public void regenerate15min() {
             //HP regeneration
             List<Player> injuredPlayers = playerRepository.findInjuredPlayers();
             if(injuredPlayers.isEmpty()){
@@ -41,11 +41,26 @@ public class PlayerService {
             }
             playerRepository.saveAll(noFullEnergyPlayers);
 
-        List<Player> noFullQPPlayers= playerRepository.findAllByQuestPointsLessThan(12);
-        for (Player p : noFullQPPlayers) {
-            p.setQuestPoints(p.getQuestPoints()+1);
+
         }
-        playerRepository.saveAll(noFullQPPlayers);
+
+        @Scheduled(cron = "0 0,5,10,15,20,25,30,35,40,45,50,55 * * * *")
+        @Transactional
+        public void regenerate5min(){
+            //Quest point regeneration
+            List<Player> noFullQPPlayers= playerRepository.findAllByQuestPointsLessThan(12);
+            for (Player p : noFullQPPlayers) {
+                p.setQuestPoints(p.getQuestPoints()+1);
+            }
+            playerRepository.saveAll(noFullQPPlayers);
+
+            //Exploration points regeneration
+            List<Player> noFullExpPointsPlayers= playerRepository.findNoFullExplorationPlayers();
+            for (Player p : noFullExpPointsPlayers) {
+                p.setExplorationPoints(p.getExplorationPoints()+1);
+            }
+
+            playerRepository.saveAll(noFullExpPointsPlayers);
         }
 
         public void maxHPRecalculation(Player player) {

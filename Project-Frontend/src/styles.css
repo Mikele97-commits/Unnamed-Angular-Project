@@ -108,6 +108,13 @@
     linear-gradient(180deg, #2a1717 0%, #1a1111 50%, #120c0c 100%);
 }
 
+.exploration-page {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0,255,255,0.18), transparent 35%),
+    radial-gradient(circle at 80% 70%, rgba(201,162,39,0.10), transparent 40%),
+    linear-gradient(160deg, #1b2430 0%, #141820 50%, #0f1218 100%);
+}
+
 html, body {
   margin: 0;
   padding: 0;

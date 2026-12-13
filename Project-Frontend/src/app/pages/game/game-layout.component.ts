@@ -43,6 +43,7 @@ export class GameLayoutComponent implements OnInit {
     else if (url.includes('/arena')) this.shellClass = 'arena-page';
     else if (url.includes('/admin')) this.shellClass = 'admin-page';
     else if (url.includes('/report')) this.shellClass = 'report-page';
+    else if (url.includes('/exploration')) this.shellClass = 'exploration-page';
     else this.shellClass = 'menu-page';
   }
 

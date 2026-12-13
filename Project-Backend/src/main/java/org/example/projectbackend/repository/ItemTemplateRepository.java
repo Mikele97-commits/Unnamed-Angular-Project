@@ -9,5 +9,6 @@ public interface ItemTemplateRepository extends JpaRepository<ItemTemplate, Inte
     List<ItemTemplate> findByLvlBetween(int minLvl, int maxLvl);
 
     ItemTemplate getItemTemplateById(Long id);
+    ItemTemplate getItemTemplateByName(String name);
 }
 
