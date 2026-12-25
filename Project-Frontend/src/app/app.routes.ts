@@ -12,6 +12,7 @@ import {ReportComponent} from './pages/game/expedition/report/report.component';
 import {ArenaComponent} from './pages/game/arena/arena.component';
 import {ForgeComponent} from './pages/game/forge/forge.component';
 import {ExplorationComponent} from './pages/game/exploration/exploration.component';
+import {CraftingComponent} from './pages/game/crafting/crafting.component';
 
 export const routes: Routes = [
   {path: 'login', component: LoginComponent},
@@ -24,6 +25,7 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       { path: 'menu', component: MenuComponent },
+      { path: 'crafting', component: CraftingComponent },
       { path: 'training', component: TrainingComponent},
       { path: 'admin', component: AdminComponent},
       { path: 'report', component: ReportComponent},

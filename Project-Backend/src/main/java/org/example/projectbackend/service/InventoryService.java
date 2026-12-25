@@ -132,5 +132,13 @@ public class InventoryService {
             playerRepository.save(player);
         }
 
+        public void removeMaterial(Player player,List<String> materialNames){
+        MaterialInventory materialInventory = player.getMaterialInventory();
+        for(String name : materialNames){
+            materialInventory.getMaterials().merge(name, -1, Integer::sum);
+        }
+        playerRepository.save(player);
+    }
+
 
 }

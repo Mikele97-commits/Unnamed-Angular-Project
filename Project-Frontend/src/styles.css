@@ -115,6 +115,11 @@
     linear-gradient(160deg, #1b2430 0%, #141820 50%, #0f1218 100%);
 }
 
+.crafting-page {
+  background: radial-gradient(circle at top, rgba(227, 187, 108, 0.52), transparent 45%),
+  linear-gradient(160deg, #2a2115 0%, #1a150f 45%, #12100c 100%);
+}
+
 html, body {
   margin: 0;
   padding: 0;
