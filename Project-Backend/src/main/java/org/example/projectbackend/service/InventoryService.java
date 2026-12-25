@@ -1,5 +1,6 @@
 package org.example.projectbackend.service;
 
+import org.example.projectbackend.dto.MaterialInventoryDto;
 import org.example.projectbackend.entity.Inventory;
 import org.example.projectbackend.entity.MaterialInventory;
 import org.example.projectbackend.entity.Player;
@@ -10,7 +11,9 @@ import org.example.projectbackend.entity.items.Weapon;
 import org.example.projectbackend.repository.*;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class InventoryService {
@@ -32,6 +35,12 @@ public class InventoryService {
         public List<Inventory> getInventory(String username){
             return playerService.getPlayer(username).getInventory();
         }
+
+    public MaterialInventoryDto getMaterialInventory(String username){
+        MaterialInventory materialInventory= playerService.getPlayer(username).getMaterialInventory();
+        Map<String, Integer> map=materialInventory.getMaterials();
+        return new MaterialInventoryDto(map);
+    }
 
         public void equipItem(String username,int itemId){
             Player player = playerService.getPlayer(username);
@@ -118,22 +127,10 @@ public class InventoryService {
         public void addMaterial(Player player,List<String> materialNames){
             MaterialInventory materialInventory = player.getMaterialInventory();
             for(String name : materialNames){
-                switch (name){
-                    case "Stick":
-                        materialInventory.setStick(materialInventory.getStick()+1);
-                        break;
-                    case "String":
-                        materialInventory.setString(materialInventory.getString()+1);
-                        break;
-                    case "Rock":
-                        materialInventory.setRock(materialInventory.getRock()+1);
-                        break;
-                    case "Leather":
-                        materialInventory.setLeather(materialInventory.getLeather()+1);
-                        break;
-                }
+                materialInventory.getMaterials().merge(name, 1, Integer::sum);
             }
             playerRepository.save(player);
-
         }
+
+
 }

@@ -60,7 +60,7 @@ public class FillTemplates implements ApplicationRunner {
         }
 
         if(materialRepository.count() == 0) {
-            materialRepository.save(new Material("Rat rug", 5));
+            materialRepository.save(new Material("RatHide", 5));
             materialRepository.save(new Material("Leather", 30));
             materialRepository.save(new Material("Stick", 1));
             materialRepository.save(new Material("Rock", 3));

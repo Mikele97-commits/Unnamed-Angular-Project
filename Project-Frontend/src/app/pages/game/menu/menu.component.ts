@@ -6,45 +6,46 @@ import {TrainingResponseDto} from '../../../models/trainingResponse.model';
 import {TrainingStatsDto} from '../../../models/TrainingStats.model';
 import {PlayerStateService} from '../../../core/services/player-state.service';
 import {InventoryService} from '../../../core/services/inventory-service';
+import {Tab, Tabs, TabList, TabPanel, TabContent} from '@angular/aria/tabs';
+import { KeyValuePipe, NgOptimizedImage } from '@angular/common';
 
 
 @Component({
   selector: 'menu',
-  imports: [FormsModule],
+  imports: [FormsModule, TabList, Tab, Tabs, TabPanel, TabContent, KeyValuePipe, NgOptimizedImage],
   templateUrl: 'menu.component.html',
-  styleUrl: 'menu.component.css'
+  styleUrl: 'menu.component.css',
 })
-
 export class MenuComponent implements OnInit {
-  authService=inject(AuthService);
+  authService = inject(AuthService);
   http = inject(HttpClient);
   playerState = inject(PlayerStateService);
-  inventoryService= inject(InventoryService);
+  inventoryService = inject(InventoryService);
+  selectedTab = 'Equipment';
 
-
-  logout(){
+  logout() {
     this.authService.logout();
   }
 
-  equipItem(itemId:number){
-    this.http.post('/api/inventory/equipItem',itemId).subscribe(
-      {
-        next:() => {
-          this.refresh();
-        }
-      }
-    )
+  equipItem(itemId: number) {
+    this.http.post('/api/inventory/equipItem', itemId).subscribe({
+      next: () => {
+        this.refresh();
+      },
+    });
   }
 
-  unequipItem(itemId:number){
-    this.http.post('/api/inventory/unequipItem',itemId).subscribe(
-      {
-        next:(data) => {
-          console.log(data);
-          this.refresh();
-        }
-      }
-    )
+  unequipItem(itemId: number) {
+    this.http.post('/api/inventory/unequipItem', itemId).subscribe({
+      next: (data) => {
+        console.log(data);
+        this.refresh();
+      },
+    });
+  }
+
+  returnUrl(name: String): String {
+    return `assets/resources/${name.toLowerCase()}.png`;
   }
 
   expandedId: number | null = null;
@@ -52,31 +53,31 @@ export class MenuComponent implements OnInit {
     this.expandedId = this.expandedId === id ? null : id;
   }
 
-  trainingDto=signal<TrainingStatsDto | null>(null);
+  trainingDto = signal<TrainingStatsDto | null>(null);
   ngOnInit() {
     this.refresh();
   }
 
-  refresh(){
+  refresh() {
     this.playerState.loadTopDiv();
-    this.loadStats()
-    this.loadInventory()
+    this.loadStats();
+    this.loadInventory();
+    this.loadMaterials();
   }
   loadInventory() {
-    this.inventoryService.loadInventory()
+    this.inventoryService.loadInventory();
+  }
+  loadMaterials() {
+    this.inventoryService.loadMaterials();
   }
 
-  loadStats(){
-    this.http.get<TrainingResponseDto>('/api/training').subscribe(
-      {
-        next: (data) => {
-          this.trainingDto.set(data.trainingStatsDto)
-        }
-      }
-    )
+  loadStats() {
+    this.http.get<TrainingResponseDto>('/api/training').subscribe({
+      next: (data) => {
+        this.trainingDto.set(data.trainingStatsDto);
+      },
+    });
   }
-
-
 }
 
 

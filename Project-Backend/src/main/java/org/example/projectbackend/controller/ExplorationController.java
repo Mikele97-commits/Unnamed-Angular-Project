@@ -22,7 +22,6 @@ public class ExplorationController
 
     @GetMapping("/ruins")
     public ResponseEntity<?> exploreRuinsImmediate(@AuthenticationPrincipal String username){
-        System.out.println("ping");
         Player player= playerService.getPlayer(username);
         if(player.getExplorationPoints()<=0){
             return ResponseEntity.badRequest().body("You don't have enough exploration points");

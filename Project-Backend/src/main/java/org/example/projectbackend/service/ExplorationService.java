@@ -3,7 +3,6 @@ package org.example.projectbackend.service;
 import org.example.projectbackend.dto.ExplorationDto;
 import org.example.projectbackend.entity.Loot;
 import org.example.projectbackend.entity.Player;
-import org.example.projectbackend.entity.items.ItemTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -26,7 +25,6 @@ public class ExplorationService {
     public ExplorationDto exploreRuinsImmediate(Player player) {
         List<String> lootNames = new ArrayList<>();
         List<Loot> list=lootService.ruinsExplorationLoot();
-        List<ItemTemplate> lootedItems=new ArrayList<>();
         int numberOfRolls= ThreadLocalRandom.current().nextInt(2,  6);
         for(int i=0;i<numberOfRolls;i++){
             double roll=Math.random();
@@ -34,17 +32,12 @@ public class ExplorationService {
             for(Loot loot:list){
                 cumulative+=loot.chance;
                 if(cumulative>roll){
-                    lootedItems.add(loot.item);
+                    lootNames.add(loot.item.getName());
                     break;
                 }
             }
         }
-        for(ItemTemplate loot:lootedItems){
-            lootNames.add(loot.getName());
-        }
         inventoryService.addMaterial(player, lootNames);
-        System.out.println("LOOTED ITEMS: "+lootNames);
-
         return new ExplorationDto(lootNames);
     }
 

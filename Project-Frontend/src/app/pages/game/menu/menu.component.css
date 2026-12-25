@@ -199,3 +199,63 @@
   color: #1a150f;
 }
 
+
+[ngTab] {
+  padding: 10px 20px;
+  background: #302719;
+  color: #c9b99b;
+  border: 1px solid #66502e;
+  cursor: pointer;
+}
+
+[ngTab][aria-selected="true"] {
+  background: #66502e;
+  color: white;
+  border-bottom: 3px solid gold;
+}
+
+[ngTabPanel] {
+  padding: 20px;
+  background: #211c16;
+}
+
+[ngTabList]{
+  display: flex;
+  flex-direction: row;
+}
+
+.material-list{
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+.material-entry{
+  height: 50px;
+  width: 50px;
+  display: flex;
+  justify-content: right;
+  align-items: end;
+  position: relative;
+  font-size: xx-large;
+  background-color: #70502f;
+  border-style: solid;
+  border-color: #b6802f;
+  border-radius: 15px;
+
+}
+
+.material-img{
+  object-fit: contain;
+  object-position: left center;
+  z-index: 1;
+}
+
+.material-amount {
+  position: absolute;
+  bottom: 2px;
+  right: 3px;
+  z-index: 2;
+
+  font-size: medium;
+  color: white;
+  text-shadow: 1px 1px 3px black;
+}

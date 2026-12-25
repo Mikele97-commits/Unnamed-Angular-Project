@@ -5,6 +5,9 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @Entity
 @Getter
 @Setter
@@ -13,10 +16,8 @@ public class MaterialInventory {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    int stick =0;
-    int string=0;
-    int leather=0;
-    int rock=0;
+    @ElementCollection(fetch = FetchType.LAZY)
+    Map<String, Integer> materials= new HashMap<>();
 
     @OneToOne
     @JoinColumn(name="player_id")

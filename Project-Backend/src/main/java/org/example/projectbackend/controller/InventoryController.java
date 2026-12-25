@@ -1,6 +1,8 @@
 package org.example.projectbackend.controller;
 
+import org.example.projectbackend.dto.MaterialInventoryDto;
 import org.example.projectbackend.entity.Inventory;
+import org.example.projectbackend.entity.MaterialInventory;
 import org.example.projectbackend.service.InventoryService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -21,6 +23,11 @@ public class InventoryController {
     @GetMapping("get")
     public List<Inventory> getInventory(@AuthenticationPrincipal String username) {
         return inventoryService.getInventory(username);
+    }
+
+    @GetMapping("getMaterialInventory")
+    public MaterialInventoryDto getMaterialInventory(@AuthenticationPrincipal String username) {
+        return inventoryService.getMaterialInventory(username);
     }
 
     @PostMapping("equipItem")

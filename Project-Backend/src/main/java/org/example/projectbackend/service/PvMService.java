@@ -31,7 +31,6 @@ public class PvMService {
         this.monsterRepository = monsterRepository;
         this.playerService = playerService;
         this.inventoryService = inventoryService;
-
     }
 
     public Player isValidExpedition(String username){
@@ -101,6 +100,7 @@ public class PvMService {
         }
 
         if(fightResult.isPlayerWon()){
+            lootMaterial(monsterName,player);
             player.setGold(player.getGold()+monster.getGoldReward());
             player.setCurrentExp(player.getCurrentExp()+monster.getExpReward());
             fightResult.setExpGained(monster.getExpReward());
@@ -155,6 +155,17 @@ public class PvMService {
         return Math.toIntExact(itemTemplates.get(rnd).getId());
     }
 
+    public void lootMaterial(String monsterName, Player player){
+        List<String> list = new ArrayList<>();
+
+        switch(monsterName){
+            case("Rat"):{
+                list.add("RatHide");
+                inventoryService.addMaterial(player,list);
+                break;
+            }
+        }
+    }
 
 
 }
