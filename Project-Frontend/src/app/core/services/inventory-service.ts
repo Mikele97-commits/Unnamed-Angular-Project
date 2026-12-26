@@ -32,7 +32,6 @@ export class InventoryService{
       {
         next: (data) => {
           this.materials.set(data.inventoryList);
-          console.log(data.inventoryList)
         }
       }
     )

@@ -4,6 +4,25 @@
       <div class="img-div">
         <img class="material-img" ngSrc="assets/resources/leather.png" fill="" alt="">
       </div>
+      <div class="components">
+        <div class="component"
+        [class.full]="(inventoryService.materials()['RatHide']??0)>=2">
+          <img class="component-img" ngSrc="assets/resources/rathide.png" width="50" height="50">
+          <div class="component-quantity">{{inventoryService.materials()['RatHide']??0}} / 2</div>
+        </div>
+
+        <div class="component"
+             [class.full]="(inventoryService.materials()['Rock']??0)>=4">
+          <img class="component-img" ngSrc="assets/resources/rock.png" width="50" height="50">
+          <div class="component-quantity">{{inventoryService.materials()['Rock']??0}} / 2</div>
+        </div>
+
+        <div class="component"
+             [class.full]="(inventoryService.materials()['String']??0)>=1">
+          <img class="component-img" ngSrc="assets/resources/string.png" width="50" height="50">
+          <div class="component-quantity">{{inventoryService.materials()['String']??0}} / 2</div>
+        </div>
+      </div>
       <button class="crafting-button" (click)="craftLeather()">Craft</button>
     </div>
 

@@ -36,3 +36,42 @@
 .material-img{
   object-fit: contain;
 }
+
+.components{
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+
+.imgNButton{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100%;
+  gap: 5px;
+}
+
+.component{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #b7b625;
+  border-style: solid;
+  border-color: #b6802f;
+  border-radius: 15px;
+}
+
+.component.full{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #5cb735;
+  border-style: solid;
+  border-color: #b6802f;
+  border-radius: 15px;
+}
+
